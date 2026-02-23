@@ -39,6 +39,48 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
+## Docker
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
+
+### Build the Image
+
+```bash
+docker build -t weekly-time-allocator .
+```
+
+> **Note:** The Dockerfile uses `npm install` instead of `npm ci` to avoid lock file version mismatches between the local npm and the npm version inside the Docker container.
+
+### Run the Container
+
+```bash
+docker run -p 8080:80 weekly-time-allocator
+```
+
+Then open [http://localhost:8080](http://localhost:8080) in your browser.
+
+### Run in Detached Mode (background)
+
+```bash
+docker run -d -p 8080:80 --name weekly-time-allocator weekly-time-allocator
+```
+
+### Stop and Remove the Container
+
+```bash
+docker stop weekly-time-allocator
+docker rm weekly-time-allocator
+```
+
+### Rebuild After Code Changes
+
+```bash
+docker build --no-cache -t weekly-time-allocator .
+```
+
+---
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
